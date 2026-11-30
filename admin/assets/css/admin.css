@@ -1,0 +1,606 @@
+/**
+ * Karina Image Optimizer settings screen.
+ *
+ * Uses the admin colour scheme variable (--wp-admin-theme-color, WP 5.7+) and
+ * logical properties, so the page follows the user's colour scheme and works
+ * in right-to-left locales without a separate RTL stylesheet.
+ */
+
+.karina-io {
+	--ip-accent: var(--wp-admin-theme-color, #2271b1);
+	--ip-border: #dcdcde;
+	--ip-muted: #646970;
+	--ip-surface: #fff;
+	--ip-soft: #f6f7f7;
+	--ip-radius: 8px;
+	--ip-ok: #00a32a;
+	--ip-warning: #dba617;
+	--ip-error: #d63638;
+	max-width: 1280px;
+}
+
+/* Header ---------------------------------------------------------------- */
+
+.karina-io-header {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px;
+	align-items: center;
+	justify-content: space-between;
+	margin: 12px 0 20px;
+	padding: 20px 24px;
+	background: var(--ip-surface);
+	border: 1px solid var(--ip-border);
+	border-radius: var(--ip-radius);
+}
+
+.karina-io-header__brand {
+	display: flex;
+	gap: 14px;
+	align-items: center;
+}
+
+.karina-io-header__logo {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 48px;
+	height: 48px;
+	color: #fff;
+	background: var(--ip-accent);
+	border-radius: 12px;
+}
+
+.karina-io .karina-io-header h1 {
+	margin: 0;
+	padding: 0;
+	font-size: 22px;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.karina-io-header__tagline {
+	margin: 2px 0 0;
+	color: var(--ip-muted);
+}
+
+.karina-io-header__meta {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+}
+
+.karina-io-version {
+	color: var(--ip-muted);
+	font-size: 12px;
+}
+
+.karina-io-pill {
+	display: inline-flex;
+	gap: 6px;
+	align-items: center;
+	padding: 4px 12px;
+	font-size: 12px;
+	font-weight: 600;
+	border-radius: 999px;
+}
+
+.karina-io-pill::before {
+	width: 8px;
+	height: 8px;
+	content: "";
+	background: currentColor;
+	border-radius: 50%;
+}
+
+.karina-io-pill.is-active {
+	color: #007017;
+	background: #edfaef;
+}
+
+.karina-io-pill.is-paused {
+	color: #646970;
+	background: #f0f0f1;
+}
+
+.karina-io-pill.is-setup {
+	color: #996800;
+	background: #fcf9e8;
+}
+
+/* Layout ---------------------------------------------------------------- */
+
+.karina-io-layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 20px;
+	align-items: start;
+}
+
+@media (min-width: 1100px) {
+	.karina-io-layout {
+		grid-template-columns: minmax(0, 1fr) 340px;
+	}
+}
+
+.karina-io-card {
+	margin-bottom: 20px;
+	background: var(--ip-surface);
+	border: 1px solid var(--ip-border);
+	border-radius: var(--ip-radius);
+}
+
+.karina-io-card__header {
+	padding: 18px 24px 14px;
+	border-bottom: 1px solid var(--ip-border);
+}
+
+.karina-io .karina-io-card__header h2 {
+	margin: 0;
+	font-size: 15px;
+	font-weight: 600;
+}
+
+.karina-io-card__header p {
+	margin: 4px 0 0;
+	color: var(--ip-muted);
+}
+
+.karina-io-card .form-table {
+	margin: 0;
+}
+
+.karina-io-card .form-table th,
+.karina-io-card .form-table td {
+	padding-block: 18px;
+}
+
+.karina-io-card .form-table th {
+	padding-inline-start: 24px;
+}
+
+.karina-io-card .form-table td {
+	padding-inline-end: 24px;
+}
+
+.karina-io-card .form-table tr + tr {
+	border-top: 1px solid #f0f0f1;
+}
+
+.karina-io-main .submit {
+	margin-top: 0;
+	padding-top: 0;
+}
+
+/* Fields ---------------------------------------------------------------- */
+
+.karina-io-key {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	align-items: center;
+}
+
+.karina-io-key__clear {
+	display: inline-block;
+	margin-top: 8px;
+}
+
+.karina-io-formats {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.karina-io-chip {
+	position: relative;
+}
+
+.karina-io-chip input {
+	position: absolute;
+	opacity: 0;
+}
+
+.karina-io-chip span {
+	display: inline-block;
+	min-width: 48px;
+	padding: 6px 14px;
+	font-weight: 500;
+	text-align: center;
+	background: var(--ip-soft);
+	border: 1px solid var(--ip-border);
+	border-radius: 999px;
+	cursor: pointer;
+	transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.karina-io-chip input:checked + span {
+	color: #fff;
+	background: var(--ip-accent);
+	border-color: var(--ip-accent);
+}
+
+.karina-io-chip input:focus-visible + span {
+	outline: 2px solid var(--ip-accent);
+	outline-offset: 2px;
+}
+
+/* Toggle switch: a real checkbox, restyled. */
+.karina-io-switch {
+	position: relative;
+	display: inline-flex;
+	gap: 10px;
+	align-items: center;
+	cursor: pointer;
+}
+
+.karina-io-switch input {
+	position: absolute;
+	opacity: 0;
+}
+
+.karina-io-switch__track {
+	position: relative;
+	flex: none;
+	width: 36px;
+	height: 20px;
+	background: #8c8f94;
+	border-radius: 999px;
+	transition: background-color 0.15s ease;
+}
+
+.karina-io-switch__track::after {
+	position: absolute;
+	top: 3px;
+	inset-inline-start: 3px;
+	width: 14px;
+	height: 14px;
+	content: "";
+	background: #fff;
+	border-radius: 50%;
+	transition: transform 0.15s ease;
+}
+
+.karina-io-switch input:checked + .karina-io-switch__track {
+	background: var(--ip-accent);
+}
+
+.karina-io-switch input:checked + .karina-io-switch__track::after {
+	transform: translateX(16px);
+}
+
+[dir="rtl"] .karina-io-switch input:checked + .karina-io-switch__track::after {
+	transform: translateX(-16px);
+}
+
+.karina-io-switch input:focus-visible + .karina-io-switch__track {
+	outline: 2px solid var(--ip-accent);
+	outline-offset: 2px;
+}
+
+/* Connection test ------------------------------------------------------- */
+
+.karina-io-test {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+	padding: 14px 24px;
+	background: var(--ip-soft);
+	border-top: 1px solid var(--ip-border);
+	border-radius: 0 0 var(--ip-radius) var(--ip-radius);
+}
+
+.karina-io-test .spinner {
+	float: none;
+	margin: 0;
+}
+
+.karina-io-test__result {
+	font-weight: 500;
+}
+
+.karina-io-test__result.is-success {
+	color: #007017;
+}
+
+.karina-io-test__result.is-error {
+	color: var(--ip-error);
+}
+
+/* Existing images (queue) ----------------------------------------------- */
+
+.karina-io-bulk__body {
+	padding: 18px 24px 20px;
+}
+
+.karina-io-bulk__body > :first-child {
+	margin-top: 0;
+}
+
+.karina-io-progress {
+	height: 10px;
+	overflow: hidden;
+	background: #f0f0f1;
+	border-radius: 999px;
+}
+
+.karina-io-progress__bar {
+	display: block;
+	height: 100%;
+	background: var(--ip-accent);
+	border-radius: inherit;
+	transition: width 0.4s ease;
+}
+
+.karina-io-bulk__summary {
+	margin: 12px 0 6px;
+	font-size: 14px;
+}
+
+.karina-io-bulk__counts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 18px;
+	margin: 0 0 12px;
+	color: var(--ip-muted);
+}
+
+.karina-io-bulk__counts li {
+	margin: 0;
+}
+
+.karina-io-bulk__counts span {
+	color: #1d2327;
+	font-weight: 600;
+}
+
+.karina-io-bulk__status {
+	display: flex;
+	gap: 6px;
+	align-items: center;
+	margin: 0 0 14px;
+	padding: 8px 12px;
+	border-radius: 4px;
+}
+
+.karina-io-bulk__status .spinner {
+	float: none;
+	margin: 0;
+}
+
+.karina-io-bulk__status.is-running {
+	background: var(--ip-soft);
+}
+
+.karina-io-bulk__status.is-paused {
+	display: block;
+	background: #fcf9e8;
+	border-inline-start: 4px solid var(--ip-warning);
+}
+
+/* Transient API error while running: "… Retrying in 30 seconds". */
+.karina-io-bulk__retry {
+	margin: -8px 0 14px;
+	padding: 6px 12px;
+	border-inline-start: 4px solid var(--ip-warning);
+	background: #fcf9e8;
+}
+
+.karina-io-bulk__retry:empty {
+	display: none;
+}
+
+.karina-io-bulk__actions,
+.karina-io-bulk__actions form {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	align-items: center;
+}
+
+.karina-io-bulk__done {
+	margin-bottom: 12px;
+	padding: 8px 12px;
+	background: #edfaef;
+	border-inline-start: 4px solid var(--ip-ok);
+	border-radius: 4px;
+}
+
+.karina-io-bulk__notes {
+	margin: 0 0 16px;
+	padding-inline-start: 20px;
+	list-style: disc;
+	color: var(--ip-muted);
+}
+
+.karina-io-bulk__notes .is-warning {
+	color: #8a2424;
+	font-weight: 500;
+}
+
+.karina-io-bulk__failures {
+	margin-top: 16px;
+	padding-top: 12px;
+	border-top: 1px solid #f0f0f1;
+}
+
+.karina-io-bulk__failures ul {
+	margin: 6px 0 0;
+}
+
+.karina-io-bulk__failures li {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 8px;
+	margin: 4px 0;
+}
+
+/* Sidebar --------------------------------------------------------------- */
+
+.karina-io-stats {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1px;
+	background: var(--ip-border);
+}
+
+.karina-io-stat {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	padding: 16px 20px;
+	background: var(--ip-surface);
+}
+
+.karina-io-stat__value {
+	font-size: 20px;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.karina-io-stat__label,
+.karina-io-muted {
+	color: var(--ip-muted);
+	font-size: 12px;
+}
+
+.karina-io-card > .karina-io-muted {
+	margin: 0;
+	padding: 12px 20px 0;
+}
+
+.karina-io-last-error {
+	margin: 12px 20px 0;
+	padding: 10px 12px;
+	background: #fcf0f1;
+	border-inline-start: 4px solid var(--ip-error);
+	border-radius: 4px;
+}
+
+.karina-io-last-error p {
+	margin: 4px 0;
+	word-break: break-word;
+}
+
+.karina-io-reset {
+	padding: 12px 20px 16px;
+	border-top: 1px solid #f0f0f1;
+	margin-top: 12px;
+}
+
+.karina-io-checks,
+.karina-io-steps {
+	margin: 0;
+	padding: 8px 20px 16px;
+}
+
+.karina-io-checks {
+	list-style: none;
+}
+
+.karina-io-check {
+	display: flex;
+	gap: 10px;
+	margin: 0;
+	padding: 10px 0;
+}
+
+.karina-io-check + .karina-io-check {
+	border-top: 1px solid #f0f0f1;
+}
+
+.karina-io-check p {
+	margin: 2px 0 0;
+	color: var(--ip-muted);
+}
+
+.karina-io-check__icon {
+	flex: none;
+	width: 10px;
+	height: 10px;
+	margin-top: 5px;
+	background: var(--ip-muted);
+	border-radius: 50%;
+}
+
+.karina-io-check.is-ok .karina-io-check__icon {
+	background: var(--ip-ok);
+}
+
+.karina-io-check.is-warning .karina-io-check__icon {
+	background: var(--ip-warning);
+}
+
+.karina-io-check.is-error .karina-io-check__icon {
+	background: var(--ip-error);
+}
+
+.karina-io-steps {
+	padding-inline-start: 38px;
+}
+
+.karina-io-steps li {
+	margin: 10px 0;
+}
+
+@media (max-width: 782px) {
+	.karina-io-header,
+	.karina-io-card__header,
+	.karina-io-test,
+	.karina-io-bulk__body {
+		padding-inline: 16px;
+	}
+
+	.karina-io-card .form-table th,
+	.karina-io-card .form-table td {
+		padding-inline: 16px;
+	}
+
+	.karina-io-card .form-table th {
+		padding-bottom: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.karina-io-chip span,
+	.karina-io-progress__bar,
+	.karina-io-switch__track,
+	.karina-io-switch__track::after {
+		transition: none;
+	}
+}
+
+/* Existing images: "featured images only / all images" choice. */
+.karina-io-target {
+	display: grid;
+	gap: 10px;
+	margin: 12px 0 16px;
+	padding: 0;
+	border: 0;
+}
+
+.karina-io-target__option {
+	display: flex;
+	gap: 8px;
+	align-items: flex-start;
+	cursor: pointer;
+}
+
+.karina-io-target__option input {
+	margin-top: 3px;
+}
+
+.karina-io-target__option > span {
+	display: grid;
+	gap: 2px;
+}
+
+.karina-io-target__types {
+	margin-inline-start: 26px;
+}
+
+.karina-io-target__types input:disabled + span {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
