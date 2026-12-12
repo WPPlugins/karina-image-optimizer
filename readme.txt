@@ -4,7 +4,7 @@ Tags: webp, image optimization, compress images, convert to webp, media
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.4.0
+Stable tag: 1.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -113,6 +113,14 @@ Uploads wait for the API. If PHP's `max_execution_time` is shorter than the plug
 
 == Changelog ==
 
+= 1.5.0 =
+* New settings screen design: the statistics are shown at the top, and the settings are split into Optimization, API connection, Existing images and Server check tabs.
+* On/off options are now switches, and the Save settings button is always in view at the top of the screen.
+* The settings screen uses the YekanBakh font, in Persian with a full right-to-left layout.
+* The selected tab is kept after saving, and the Existing images tab opens automatically while the queue is running.
+* The API endpoint and API key fields are always shown left-to-right, also on right-to-left sites.
+* New plugin icon and banner.
+
 = 1.4.0 =
 * Renamed from Imagepress to Karina Image Optimizer, for the WordPress.org plugin directory. Settings, statistics and per-image data of Imagepress are moved over automatically (see the FAQ).
 * The API key field links to [karinaco.net/dashboard/tokens](https://karinaco.net/dashboard/tokens) to get an API key and to [karinaco.net/pricing](https://karinaco.net/pricing) to buy tokens.
@@ -149,6 +157,9 @@ Uploads wait for the API. If PHP's `max_execution_time` is shorter than the plug
 * First release.
 
 == Upgrade Notice ==
+
+= 1.5.0 =
+A redesigned settings screen with tabs and a statistics overview. Your settings are kept.
 
 = 1.4.0 =
 Imagepress is now Karina Image Optimizer. Install it, then deactivate and delete Imagepress: your settings and image data are moved over automatically.

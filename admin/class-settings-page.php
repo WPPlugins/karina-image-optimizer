@@ -294,7 +294,128 @@ final class Settings_Page {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$karina_io_notice = isset( $_GET['karina-io-notice'] ) ? sanitize_key( wp_unslash( $_GET['karina-io-notice'] ) ) : '';
 
+		$karina_io_tabs = array(
+			'optimization' => __( 'Optimization', 'karina-image-optimizer' ),
+			'connection'   => __( 'API connection', 'karina-image-optimizer' ),
+			'bulk'         => __( 'Existing images', 'karina-image-optimizer' ),
+			'server'       => __( 'Server check', 'karina-image-optimizer' ),
+		);
+		$karina_io_tab  = $this->current_tab( $karina_io_tabs, $karina_io_notice, $karina_io_active );
+
 		require KARINA_IO_PATH . 'admin/views/settings-page.php';
+	}
+
+	/**
+	 * Tab shown when the page loads: the one in the URL (kept across a save,
+	 * see admin.js), else the queue after a queue action or while it runs,
+	 * else the connection while no API key is set.
+	 *
+	 * @since 1.5.0
+	 *
+	 * @param array<string, string> $tabs   Tabs: key => label.
+	 * @param string                $notice One-off notice key.
+	 * @param bool                  $active Whether a queue run is running or paused.
+	 * @return string
+	 */
+	private function current_tab( array $tabs, $notice, $active ) {
+		// Read-only: only selects which tab is visible.
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$requested = isset( $_GET['karina-io-tab'] ) ? sanitize_key( wp_unslash( $_GET['karina-io-tab'] ) ) : '';
+
+		if ( isset( $tabs[ $requested ] ) ) {
+			return $requested;
+		}
+
+		if ( $active || 0 === strpos( $notice, 'queue-' ) ) {
+			return 'bulk';
+		}
+
+		return '' === $this->settings->api_key() ? 'connection' : 'optimization';
+	}
+
+	/**
+	 * Print one of the page's line icons (24×24, stroked with currentColor).
+	 *
+	 * @since 1.5.0
+	 *
+	 * @param string $name Icon name.
+	 * @return void
+	 */
+	public static function icon( $name ) {
+		$icons = array(
+			'sparkles' => '<path d="m12 3 1.1 3.1L16 7.5l-2.9 1.4L12 12l-1.1-3.1L8 7.5l2.9-1.4L12 3ZM6 13l.8 2.2L9 16l-2.2.8L6 19l-.8-2.2L3 16l2.2-.8L6 13ZM18 12l.7 1.8 1.8.7-1.8.7L18 17l-.7-1.8-1.8-.7 1.8-.7L18 12Z"/>',
+			'image'    => '<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>',
+			'key'      => '<circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l2 2M14 9l2 2"/>',
+			'help'     => '<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 1 1 4.3 2c-1 .8-1.8 1.2-1.8 2.5M12 17h.01"/>',
+			'cloud'    => '<path d="M17.5 19H6a4 4 0 0 1-.5-8A6.5 6.5 0 0 1 18 9.5a4.8 4.8 0 0 1-.5 9.5Z"/><path d="m9 14 2 2 4-4"/>',
+			'bolt'     => '<path d="m13 2-9 12h7l-1 8 9-12h-7l1-8Z"/>',
+			'save'     => '<path d="M5 21h14a2 2 0 0 0 2-2V7l-4-4H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2Z"/><path d="M7 3v6h9V3M8 21v-7h8v7"/>',
+			'check'    => '<path d="m5 12 4 4L19 6"/>',
+			'alert'    => '<path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/>',
+			'info'     => '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+		);
+
+		if ( ! isset( $icons[ $name ] ) ) {
+			return;
+		}
+
+		$svg = '<svg class="karina-io-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $icons[ $name ] . '</svg>';
+
+		$shape = array(
+			'd'      => true,
+			'x'      => true,
+			'y'      => true,
+			'width'  => true,
+			'height' => true,
+			'rx'     => true,
+			'cx'     => true,
+			'cy'     => true,
+			'r'      => true,
+		);
+
+		echo wp_kses(
+			$svg,
+			array(
+				'svg'    => array(
+					'class'           => true,
+					'viewbox'         => true,
+					'width'           => true,
+					'height'          => true,
+					'fill'            => true,
+					'stroke'          => true,
+					'stroke-width'    => true,
+					'stroke-linecap'  => true,
+					'stroke-linejoin' => true,
+					'aria-hidden'     => true,
+					'focusable'       => true,
+				),
+				'path'   => $shape,
+				'rect'   => $shape,
+				'circle' => $shape,
+			)
+		);
+	}
+
+	/**
+	 * Markup of a toggle switch: a real checkbox, restyled.
+	 *
+	 * @since 1.5.0
+	 *
+	 * @param string $id      Input ID.
+	 * @param string $key     Setting key.
+	 * @param bool   $checked Whether it is on.
+	 * @param string $label   Visible label (not yet escaped).
+	 * @return void
+	 */
+	private function switch_field( $id, $key, $checked, $label ) {
+		printf(
+			'<label class="karina-io-switch"><input type="checkbox" role="switch" id="%1$s" name="%2$s[%3$s]" value="1" %4$s /><span class="karina-io-switch__track" aria-hidden="true"></span><span class="karina-io-switch__label">%5$s</span></label>',
+			esc_attr( $id ),
+			esc_attr( Settings::OPTION ),
+			esc_attr( $key ),
+			checked( $checked, true, false ),
+			esc_html( $label )
+		);
 	}
 
 	/**
@@ -475,7 +596,7 @@ final class Settings_Page {
 	 */
 	public function field_endpoint() {
 		printf(
-			'<input type="url" id="karina-io-endpoint" name="%1$s[endpoint]" value="%2$s" class="regular-text code" placeholder="%3$s" required spellcheck="false" />',
+			'<input type="url" id="karina-io-endpoint" name="%1$s[endpoint]" value="%2$s" class="regular-text code" placeholder="%3$s" required spellcheck="false" dir="ltr" />',
 			esc_attr( Settings::OPTION ),
 			esc_attr( (string) $this->settings->get( 'endpoint' ) ),
 			esc_attr( Settings::DEFAULT_ENDPOINT )
@@ -579,7 +700,7 @@ final class Settings_Page {
 
 		echo '<div class="karina-io-key">';
 		printf(
-			'<input type="password" id="karina-io-api-key" name="%1$s[api_key]" value="" class="regular-text code" placeholder="%2$s" autocomplete="new-password" spellcheck="false" />',
+			'<input type="password" id="karina-io-api-key" name="%1$s[api_key]" value="" class="regular-text code" placeholder="%2$s" autocomplete="new-password" spellcheck="false" dir="ltr" />',
 			esc_attr( Settings::OPTION ),
 			esc_attr( $placeholder )
 		);
@@ -635,12 +756,7 @@ final class Settings_Page {
 	 * @return void
 	 */
 	public function field_enabled() {
-		printf(
-			'<label class="karina-io-switch"><input type="checkbox" role="switch" id="karina-io-enabled" name="%1$s[enabled]" value="1" %2$s /><span class="karina-io-switch__track" aria-hidden="true"></span><span class="karina-io-switch__label">%3$s</span></label>',
-			esc_attr( Settings::OPTION ),
-			checked( (bool) $this->settings->get( 'enabled' ), true, false ),
-			esc_html__( 'Optimize new uploads automatically', 'karina-image-optimizer' )
-		);
+		$this->switch_field( 'karina-io-enabled', 'enabled', (bool) $this->settings->get( 'enabled' ), __( 'Optimize new uploads automatically', 'karina-image-optimizer' ) );
 	}
 
 	/**
@@ -701,12 +817,7 @@ final class Settings_Page {
 	 * @return void
 	 */
 	public function field_skip_larger() {
-		printf(
-			'<label><input type="checkbox" id="karina-io-skip-larger" name="%1$s[skip_larger]" value="1" %2$s /> %3$s</label>',
-			esc_attr( Settings::OPTION ),
-			checked( (bool) $this->settings->get( 'skip_larger' ), true, false ),
-			esc_html__( 'Keep the original when the optimized version is not smaller', 'karina-image-optimizer' )
-		);
+		$this->switch_field( 'karina-io-skip-larger', 'skip_larger', (bool) $this->settings->get( 'skip_larger' ), __( 'Keep the original when the optimized version is not smaller', 'karina-image-optimizer' ) );
 	}
 
 	/**
@@ -715,12 +826,7 @@ final class Settings_Page {
 	 * @return void
 	 */
 	public function field_update_links() {
-		printf(
-			'<label><input type="checkbox" id="karina-io-update-links" name="%1$s[update_links]" value="1" %2$s /> %3$s</label>',
-			esc_attr( Settings::OPTION ),
-			checked( (bool) $this->settings->get( 'update_links' ), true, false ),
-			esc_html__( 'Update links in posts and pages when an existing image is converted to WebP', 'karina-image-optimizer' )
-		);
+		$this->switch_field( 'karina-io-update-links', 'update_links', (bool) $this->settings->get( 'update_links' ), __( 'Update links in posts and pages when an existing image is converted to WebP', 'karina-image-optimizer' ) );
 
 		echo '<p class="description">' . esc_html__( 'Converting an existing image renames it (photo.jpg → photo.webp). Requests for an old file name are always redirected to the new one.', 'karina-image-optimizer' ) . '</p>';
 	}

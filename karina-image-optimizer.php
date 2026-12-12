@@ -3,7 +3,7 @@
  * Plugin Name:       Karina Image Optimizer
  * Plugin URI:        https://karinaco.net/
  * Description:       Automatically optimize images on upload via an external API: keep their format or convert them to WebP.
- * Version:           1.4.0
+ * Version:           1.5.0
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Mohsen Hasanpour
@@ -20,7 +20,7 @@ namespace Karina_Image_Optimizer;
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'KARINA_IO_VERSION', '1.4.0' );
+define( 'KARINA_IO_VERSION', '1.5.0' );
 define( 'KARINA_IO_FILE', __FILE__ );
 define( 'KARINA_IO_PATH', plugin_dir_path( __FILE__ ) );
 define( 'KARINA_IO_URL', plugin_dir_url( __FILE__ ) );

@@ -14,6 +14,88 @@
 		return;
 	}
 
+	// Tabs. Without JavaScript each tab is a link that reloads the page with
+	// ?karina-io-tab=…; with it, tabs switch in place.
+	var tabs = Array.prototype.slice.call( document.querySelectorAll( '.karina-io [data-karina-io-tab]' ) );
+	var referer = document.querySelector( '#karina-io-settings input[name="_wp_http_referer"]' );
+
+	var selectTab = function ( tab, focus ) {
+		var key = tab.getAttribute( 'data-karina-io-tab' );
+
+		tabs.forEach( function ( other ) {
+			var selected = other === tab;
+			var panel = document.getElementById( other.getAttribute( 'aria-controls' ) );
+
+			other.setAttribute( 'aria-selected', selected ? 'true' : 'false' );
+			other.setAttribute( 'tabindex', selected ? '0' : '-1' );
+
+			if ( panel ) {
+				panel.hidden = ! selected;
+			}
+		} );
+
+		if ( focus ) {
+			tab.focus();
+		}
+
+		// Keep the tab in the address bar, and after "Save settings" (options.php
+		// redirects back to the form's referer).
+		if ( window.URL && window.history && window.history.replaceState ) {
+			var url = new window.URL( window.location.href );
+
+			url.searchParams.set( 'karina-io-tab', key );
+			url.searchParams.delete( 'karina-io-notice' );
+			url.searchParams.delete( 'settings-updated' );
+			url.hash = '';
+			window.history.replaceState( null, '', url.toString() );
+
+			if ( referer ) {
+				var back = new window.URL( referer.value, window.location.href );
+
+				back.searchParams.set( 'karina-io-tab', key );
+				referer.value = back.pathname + back.search;
+			}
+		}
+	};
+
+	tabs.forEach( function ( tab, index ) {
+		tab.addEventListener( 'click', function ( event ) {
+			event.preventDefault();
+			selectTab( tab, false );
+		} );
+
+		tab.addEventListener( 'keydown', function ( event ) {
+			var next = null;
+			var rtl = 'rtl' === document.documentElement.dir;
+
+			if ( 'ArrowRight' === event.key || 'ArrowLeft' === event.key ) {
+				var step = ( 'ArrowRight' === event.key ) !== rtl ? 1 : -1;
+
+				next = tabs[ ( index + step + tabs.length ) % tabs.length ];
+			} else if ( 'Home' === event.key ) {
+				next = tabs[ 0 ];
+			} else if ( 'End' === event.key ) {
+				next = tabs[ tabs.length - 1 ];
+			}
+
+			if ( next ) {
+				event.preventDefault();
+				selectTab( next, true );
+			}
+		} );
+	} );
+
+	// Links such as "#karina-io-bulk" open the tab that holds the target.
+	if ( window.location.hash ) {
+		var target = document.getElementById( window.location.hash.slice( 1 ) );
+		var holder = target && target.closest( '[role="tabpanel"]' );
+		var owner = holder && document.querySelector( '[aria-controls="' + holder.id + '"]' );
+
+		if ( owner ) {
+			selectTab( owner, false );
+		}
+	}
+
 	// Show / hide the API key that is being typed.
 	document.querySelectorAll( '.karina-io-key__toggle' ).forEach( function ( button ) {
 		button.addEventListener( 'click', function () {
