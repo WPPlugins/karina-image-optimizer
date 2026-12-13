@@ -711,7 +711,6 @@ final class Settings_Page {
 		echo '</div>';
 
 		if ( '' === $stored ) {
-			echo '<p class="description">' . esc_html__( 'Sent as a Bearer token in the Authorization header.', 'karina-image-optimizer' ) . '</p>';
 			$this->account_links( false );
 			return;
 		}

@@ -4,7 +4,7 @@ Tags: webp, image optimization, compress images, convert to webp, media
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.5.0
+Stable tag: 1.5.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -113,6 +113,10 @@ Uploads wait for the API. If PHP's `max_execution_time` is shorter than the plug
 
 == Changelog ==
 
+= 1.5.1 =
+* Fix: on right-to-left sites (such as Persian), the settings screen headings used the WordPress admin heading font instead of YekanBakh.
+* Removed an unneeded technical note under the API key field.
+
 = 1.5.0 =
 * New settings screen design: the statistics are shown at the top, and the settings are split into Optimization, API connection, Existing images and Server check tabs.
 * On/off options are now switches, and the Save settings button is always in view at the top of the screen.
@@ -157,6 +161,9 @@ Uploads wait for the API. If PHP's `max_execution_time` is shorter than the plug
 * First release.
 
 == Upgrade Notice ==
+
+= 1.5.1 =
+Fixes the heading font of the settings screen on right-to-left sites.
 
 = 1.5.0 =
 A redesigned settings screen with tabs and a statistics overview. Your settings are kept.

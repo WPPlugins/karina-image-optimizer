@@ -99,6 +99,13 @@
 	--kio-font: "Karina IO YekanBakh", Tahoma, sans-serif;
 }
 
+/* Core's l10n.css gives RTL admin headings their own font (`.rtl h1` … `h6`), so set it explicitly. */
+.karina-io h1,
+.karina-io h2,
+.karina-io h3,
+.karina-io h4,
+.karina-io h5,
+.karina-io h6,
 .karina-io button,
 .karina-io input,
 .karina-io select,

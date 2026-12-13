@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Karina Image Optimizer 1.5.0\n"
+"Project-Id-Version: Karina Image Optimizer 1.5.1\n"
 "Report-Msgid-Bugs-To: https://karinaco.net/\n"
 "POT-Creation-Date: 2026-11-13 14:55+0000\n"
 "MIME-Version: 1.0\n"
@@ -294,10 +294,6 @@ msgstr ""
 
 #: admin/class-settings-page.php:577
 msgid "Paste your API key"
-msgstr ""
-
-#: admin/class-settings-page.php:593
-msgid "Sent as a Bearer token in the Authorization header."
 msgstr ""
 
 #: admin/class-settings-page.php:598
